@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Crypto for KES | GazaP2Psells</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+
+    <div class="top-warning-banner">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span><strong>Network Warning:</strong> Sending crypto on the wrong network or to an unverified address can cause permanent loss.</span>
+    </div>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fa-solid fa-bolt-lightning"></i> Gaza<span>P2P</span>sells
+                </a>
+            </div>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="sell.html" class="active">Sell Crypto</a>
+                <a href="buy.html">Buy Crypto</a>
+                <a href="support.html">Whatsapp Support</a>
+                <a href="legal.html">Terms & Legal</a>
+            </nav>
+
+            <div class="header-status-area">
+                <div class="availability-badge" id="availabilityBadge" title="Operator Status">
+                    <span class="status-dot online"></span>
+                    <div class="status-text-wrapper">
+                        <span class="status-label">Status</span>
+                        <span class="status-blurred">Online & Ready to Pay</span>
+                    </div>
+                </div>
+                <button class="notification-bell" id="notificationBell" title="Confirm Availability on Whatsapp">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="bell-ping"></span>
+                </button>
+            </div>
+
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-section container">
+        <div class="page-header">
+            <h1>Sell Crypto for <span class="gradient-text">KES</span></h1>
+            <p>Select your coin, choose a receiving exchange UID or blockchain network, and submit your payout details with payment proof.</p>
+        </div>
+
+        <div class="sell-layout-grid">
+            <form class="form-card" id="sellOrderForm">
+                <div class="form-step-title">
+                    <i class="fa-solid fa-coins"></i> 1. Asset & Amount
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="sellCoinSelect">Cryptocurrency</label>
+                        <select id="sellCoinSelect">
+                            <option value="usdt" selected>Tether (USDT)</option>
+                            <option value="btc">Bitcoin (BTC)</option>
+                            <option value="usdc">USD Coin (USDC)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sellAmountInput">Amount to Sell</label>
+                        <input type="number" id="sellAmountInput" value="10" min="0.1" step="0.01" required>
+                    </div>
+                </div>
+                <span class="error-hint" id="sellMinHint">Minimum sell order is 0.4 USDT equivalent.</span>
+
+                <div class="form-step-title" style="margin-top: 24px;">
+                    <i class="fa-solid fa-network-wired"></i> 2. Receiving Exchange & Network
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="sellPlatformSelect">Platform / Wallet</label>
+                        <select id="sellPlatformSelect">
+                            <option value="BINANCE" selected>Binance</option>
+                            <option value="BYBIT">Bybit</option>
+                            <option value="MEXC">MEXC</option>
+                            <option value="OKX">OKX</option>
+                            <option value="BITGET">Bitget</option>
+                            <option value="ONCHAIN">On-Chain Wallet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sellNetworkSelect">Network / Transfer Type</label>
+                        <select id="sellNetworkSelect"></select>
+                    </div>
+                </div>
+
+                <div class="deposit-box" id="depositBox">
+                    <div class="deposit-box-header">
+                        <span id="depositLabel">Binance Internal UID</span>
+                        <span class="badge-pill" id="depositNetworkBadge">UID Transfer</span>
+                    </div>
+                    <div class="deposit-address-row">
+                        <code id="depositAddressText">Loading...</code>
+                        <button type="button" class="btn btn-secondary btn-sm" id="copyAddressBtn">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <p class="deposit-note" id="depositNoteText">Double-check the UID or Address before confirming withdrawal.</p>
+                </div>
+
+                <div class="form-step-title" style="margin-top: 24px;">
+                    <i class="fa-solid fa-money-bill-transfer"></i> 3. KES Payout Details
+                </div>
+
+                <div class="form-group">
+                    <label>Payout Method</label>
+                    <div class="radio-group-row">
+                        <label class="radio-card">
+                            <input type="radio" name="payoutMethod" value="MPESA" checked>
+                            <span><i class="fa-solid fa-mobile-screen"></i> M-Pesa</span>
+                        </label>
+                        <label class="radio-card">
+                            <input type="radio" name="payoutMethod" value="IM_BANK">
+                            <span><i class="fa-solid fa-building-columns"></i> I&M Bank</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="mpesaFields">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="mpesaPhone">M-Pesa Phone Number</label>
+                            <input type="tel" id="mpesaPhone" placeholder="e.g. 0712345678" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mpesaName">Registered M-Pesa Name</label>
+                            <input type="text" id="mpesaName" placeholder="Full Name" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="imBankFields" class="hidden">
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="imAccountNumber">I&M Account Number</label>
+                            <input type="text" id="imAccountNumber" placeholder="I&M Account Number">
+                        </div>
+                        <div class="form-group">
+                            <label for="imAccountName">Account Holder Name</label>
+                            <input type="text" id="imAccountName" placeholder="Full Name on Account">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-step-title" style="margin-top: 24px;">
+                    <i class="fa-solid fa-receipt"></i> 4. Transaction Hash & Proof Screenshot
+                </div>
+
+                <div class="form-group">
+                    <label for="txHashInput">Transaction Hash / TXID (Optional for Internal UID)</label>
+                    <input type="text" id="txHashInput" placeholder="Paste TXID or transfer reference if available">
+                </div>
+
+                <div class="form-group">
+                    <label for="proofScreenshot">Upload Payment / Transfer Screenshot (JPG, PNG, WEBP &bull; Max 5MB)</label>
+                    <div class="file-drop-zone" id="fileDropZone">
+                        <input type="file" id="proofScreenshot" accept="image/jpeg,image/png,image/webp" required>
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Click to choose or drag & drop screenshot</span>
+                    </div>
+                    <div id="fileSelectedName" class="file-selected-badge hidden"></div>
+                </div>
+
+                <div class="safety-confirm-box">
+                    <i class="fa-solid fa-circle-check" style="color: var(--success-green); margin-top: 2px;"></i>
+                    <span>I confirm I am sending funds on the selected network and never share seed phrases, private keys, or 2FA codes.</span>
+                </div>
+
+                <div class="error-hint" id="sellSubmitError" style="margin-bottom: 12px;"></div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="submitSellOrderBtn">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Sell Order
+                </button>
+            </form>
+
+            <aside class="summary-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-file-invoice-dollar"></i> Order Summary</h3>
+                </div>
+
+                <div class="summary-rows">
+                    <div class="summary-row">
+                        <span>Selling:</span>
+                        <strong id="sumCoinAmount">10 USDT</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Destination Route:</span>
+                        <strong id="sumRoute">BINANCE (UID)</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Payout Rail:</span>
+                        <strong id="sumMethod">M-Pesa Mobile Money</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Est. USDT Value:</span>
+                        <strong id="sumUsdtEq">10.00 USDT</strong>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Estimated Payout:</span>
+                        <strong id="sumKesTotal" class="gradient-text">1,250 KES</strong>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <div class="modal-backdrop hidden" id="orderSuccessModal">
+        <div class="modal-card">
+            <h3><i class="fa-solid fa-circle-check" style="color: var(--success-green);"></i> Sell Order Submitted</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; margin: 10px 0 18px;">
+                Keep your reference number handy while we verify your transfer and release your KES payout.
+            </p>
+            <div class="summary-rows" style="margin-bottom: 18px;">
+                <div class="summary-row">
+                    <span>Order Reference:</span>
+                    <strong id="modalOrderRef">GP2P-000000</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Estimated Payout:</span>
+                    <strong id="modalKesPayout" class="gradient-text">0 KES</strong>
+                </div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a href="#" target="_blank" id="modalWhatsappLink" class="btn btn-primary btn-block">
+                    <i class="fa-brands fa-whatsapp"></i> Notify Desk on WhatsApp
+                </a>
+                <button type="button" class="btn btn-secondary btn-block" onclick="document.getElementById('orderSuccessModal').classList.add('hidden')">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo">
+                    <a href="index.html"><i class="fa-solid fa-bolt-lightning"></i> Gaza<span>P2P</span>sells</a>
+                </div>
+                <p>Secure Crypto to KES Exchange</p>
+                <p class="copyright">&copy; 2026 GazaP2Psells. All rights reserved.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="sell.html">Sell Crypto</a>
+                <a href="buy.html">Buy Crypto</a>
+                <a href="support.html">Whatsapp Support</a>
+                <a href="legal.html">Terms & Legal</a>
+            </div>
+            <div class="footer-col">
+                <h4>Payout Methods</h4>
+                <p><i class="fa-solid fa-mobile-screen"></i> M-Pesa Mobile Money</p>
+                <p><i class="fa-solid fa-building-columns"></i> I&M Bank Transfer (I&M to I&M)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="sell.js"></script>
+</body>
+</html>

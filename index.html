@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GazaP2Psells | Secure Crypto to KES Exchange</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+
+    <div class="top-warning-banner">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span><strong>Safety Notice:</strong> Always confirm network compatibility before sending Crypto. Different networks are not interchangeable!</span>
+    </div>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fa-solid fa-bolt-lightning"></i> Gaza<span>P2P</span>sells
+                </a>
+            </div>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html" class="active">Home</a>
+                <a href="sell.html">Sell Crypto</a>
+                <a href="buy.html">Buy Crypto</a>
+                <a href="support.html">Whatsapp Support</a>
+                <a href="legal.html">Terms & Legal</a>
+            </nav>
+
+            <div class="header-status-area">
+                <div class="availability-badge" id="availabilityBadge" title="Operator Status">
+                    <span class="status-dot online"></span>
+                    <div class="status-text-wrapper">
+                        <span class="status-label">Status</span>
+                        <span class="status-blurred">Online & Ready to Pay</span>
+                    </div>
+                </div>
+                <button class="notification-bell" id="notificationBell" title="Confirm Availability on Whatsapp">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="bell-ping"></span>
+                </button>
+            </div>
+
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="tagline-pill">
+                    <i class="fa-solid fa-shield-halved"></i> Kenya's Trusted P2P Crypto Desk
+                </div>
+                <h1>Your Crypto.<br>Your Rate.<br><span class="gradient-text">Your Payment.</span></h1>
+                <p>Sell USDT, BTC, and USDC instantly for Kenyan Shillings (KES) via M-Pesa or I&M Bank transfer. Fast payouts, competitive rates, and dedicated support.</p>
+                <div class="hero-buttons">
+                    <a href="sell.html" class="btn btn-primary">
+                        <i class="fa-solid fa-arrow-up-right-dots"></i> Sell Crypto Now
+                    </a>
+                    <a href="buy.html" class="btn btn-secondary">
+                        <i class="fa-brands fa-whatsapp"></i> Buy Crypto via Whatsapp
+                    </a>
+                </div>
+                <div class="hero-trust-badges">
+                    <div class="trust-item"><i class="fa-solid fa-check-circle"></i> Instant M-Pesa payouts</div>
+                    <div class="trust-item"><i class="fa-solid fa-check-circle"></i> Secure Escrow UIDs</div>
+                    <div class="trust-item"><i class="fa-solid fa-check-circle"></i> Min 0.4 USDT</div>
+                </div>
+            </div>
+
+            <div class="calculator-card" id="calculator">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-calculator"></i> Live Exchange Calculator</h3>
+                    <span class="live-rate-tag">Base: 1 USDT = 125 KES</span>
+                </div>
+
+                <div class="calc-form-group">
+                    <label for="calcCoinSelect">Select Coin</label>
+                    <select id="calcCoinSelect">
+                        <option value="usdt" selected>Tether (USDT)</option>
+                        <option value="btc">Bitcoin (BTC)</option>
+                        <option value="usdc">USD Coin (USDC)</option>
+                    </select>
+                </div>
+
+                <div class="calc-form-group">
+                    <label for="calcAmountInput">Amount to Sell (Min 0.4)</label>
+                    <div class="input-with-unit">
+                        <input type="number" id="calcAmountInput" value="10" min="0.4" step="0.1">
+                        <span id="calcUnitLabel">USDT</span>
+                    </div>
+                    <span class="error-hint" id="calcErrorHint"></span>
+                </div>
+
+                <div class="calc-conversion-breakdown">
+                    <div class="breakdown-row">
+                        <span>Live Market Ref:</span>
+                        <span id="marketRefDisplay">1.00 USD</span>
+                    </div>
+                    <div class="breakdown-row">
+                        <span>USDT Equivalent:</span>
+                        <span id="usdtEquivalentDisplay">10.00 USDT</span>
+                    </div>
+                    <div class="breakdown-row total-row">
+                        <span>You Receive (KES):</span>
+                        <span id="kesPayoutDisplay" class="gradient-text">1,250 KES</span>
+                    </div>
+                </div>
+
+                <a href="sell.html" class="btn btn-primary btn-block">Proceed to Sell Order</a>
+                <div class="rate-source-info">
+                    <i class="fa-solid fa-circle-info"></i> BTC & USDC fetched live from CoinGecko API. Updated just now.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="supported-section container">
+        <div class="section-title">
+            <h2>Supported Platforms & Networks</h2>
+            <p>Trade securely across major exchange UIDs and blockchain networks.</p>
+        </div>
+        <div class="platforms-grid">
+            <div class="platform-card">
+                <i class="fa-solid fa-cube"></i>
+                <h4>MEXC</h4>
+                <p>USDT, USDC (TRC20, BEP20, SOL)</p>
+            </div>
+            <div class="platform-card">
+                <i class="fa-solid fa-shield"></i>
+                <h4>Bybit</h4>
+                <p>Fast UID & Wallet transfers</p>
+            </div>
+            <div class="platform-card">
+                <i class="fa-solid fa-coins"></i>
+                <h4>OKX</h4>
+                <p>Multi-chain network support</p>
+            </div>
+            <div class="platform-card">
+                <i class="fa-solid fa-bolt"></i>
+                <h4>Bitget & Binance</h4>
+                <p>Direct deposit addresses & UIDs</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works container" id="howItWorks">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>Simple steps to sell your crypto securely and get paid instantly.</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">01</div>
+                <h3>1. Choose Your Crypto</h3>
+                <p>Select the cryptocurrency you want to sell and enter the amount.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">02</div>
+                <h3>2. Confirm Rate & Payment Method</h3>
+                <p>Check the live exchange rate and choose your preferred payment method (M-Pesa or I&M Bank).</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">03</div>
+                <h3>3. Upload Proof & Get Paid</h3>
+                <p>Submit your transfer details and receive your KES via M-Pesa or I&M Bank once verified.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">04</div>
+                <h3>4. Receive Payment Instantly</h3>
+                <p>Once your transaction is verified, receive your KES in your chosen payment method.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo">
+                    <a href="index.html"><i class="fa-solid fa-bolt-lightning"></i> Gaza<span>P2P</span>sells</a>
+                </div>
+                <p>Secure Crypto to KES Exchange</p>
+                <p class="copyright">&copy; 2026 GazaP2Psells. All rights reserved.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="sell.html">Sell Crypto</a>
+                <a href="buy.html">Buy Crypto</a>
+                <a href="support.html">Whatsapp Support</a>
+                <a href="legal.html">Terms & Legal</a>
+            </div>
+            <div class="footer-col">
+                <h4>Payout Methods</h4>
+                <p><i class="fa-solid fa-mobile-screen"></i> M-Pesa Mobile Money</p>
+                <p><i class="fa-solid fa-building-columns"></i> I&M Bank Transfer (I&M to I&M)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

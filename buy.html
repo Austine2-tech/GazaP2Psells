@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Crypto with KES | GazaP2Psells</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+</head>
+<body>
+
+    <div class="top-warning-banner">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span><strong>Direct Desk Buy:</strong> Always confirm current KES float, live rate, and receiving address/UID on WhatsApp before paying.</span>
+    </div>
+
+    <header class="site-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fa-solid fa-bolt-lightning"></i> Gaza<span>P2P</span>sells
+                </a>
+            </div>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="sell.html">Sell Crypto</a>
+                <a href="buy.html" class="active">Buy Crypto</a>
+                <a href="support.html">Whatsapp Support</a>
+                <a href="legal.html">Terms & Legal</a>
+            </nav>
+
+            <div class="header-status-area">
+                <div class="availability-badge" id="availabilityBadge" title="Operator Status">
+                    <span class="status-dot online"></span>
+                    <div class="status-text-wrapper">
+                        <span class="status-label">Status</span>
+                        <span class="status-blurred">Online & Ready to Pay</span>
+                    </div>
+                </div>
+                <button class="notification-bell" id="notificationBell" title="Confirm Availability on Whatsapp">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="bell-ping"></span>
+                </button>
+            </div>
+
+            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-section container">
+        <div class="page-header">
+            <h1>Buy Crypto with <span class="gradient-text">KES</span></h1>
+            <p>Prepare your buy request details and open a direct WhatsApp chat with our desk to confirm rate, stock, and delivery.</p>
+        </div>
+
+        <div class="sell-layout-grid">
+            <form class="form-card" id="buyWhatsappForm">
+                <div class="form-step-title">
+                    <i class="fa-brands fa-whatsapp"></i> Buy Request Details
+                </div>
+
+                <div class="form-group">
+                    <label for="buyCoinSelect">Cryptocurrency to Buy</label>
+                    <select id="buyCoinSelect">
+                        <option value="USDT" selected>Tether (USDT)</option>
+                        <option value="BTC">Bitcoin (BTC)</option>
+                        <option value="USDC">USD Coin (USDC)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="buyKesAmount">Budget in KES</label>
+                    <input type="number" id="buyKesAmount" value="5000" min="100" step="50" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="buyNetworkInput">Preferred Network / Exchange UID</label>
+                    <input type="text" id="buyNetworkInput" placeholder="e.g. Binance UID, TRC20, BEP20, SOL" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="buyWhatsappAgent">Select WhatsApp Desk</label>
+                    <select id="buyWhatsappAgent">
+                        <option value="254717578720" selected>Primary Desk (+254 717 578 720)</option>
+                        <option value="254764770330">Backup Desk (+254 764 770 330)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fa-brands fa-whatsapp"></i> Continue to WhatsApp
+                </button>
+            </form>
+
+            <aside class="summary-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-circle-info"></i> Buy Desk Info</h3>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 14px; font-size: 0.92rem; color: var(--text-muted);">
+                    <div>
+                        <strong style="color: var(--primary-blue); display: block;">Indicative Buy Rate</strong>
+                        <span id="buyRateDisplay">1 USDT = 130 KES</span>
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-blue); display: block;">How It Works</strong>
+                        <span>Submit your preferences on the left to generate a pre-filled WhatsApp message, confirm live availability with the operator, and complete payment via M-Pesa or I&M Bank.</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo">
+                    <a href="index.html"><i class="fa-solid fa-bolt-lightning"></i> Gaza<span>P2P</span>sells</a>
+                </div>
+                <p>Secure Crypto to KES Exchange</p>
+                <p class="copyright">&copy; 2026 GazaP2Psells. All rights reserved.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="index.html">Home</a>
+                <a href="sell.html">Sell Crypto</a>
+                <a href="buy.html">Buy Crypto</a>
+                <a href="support.html">Whatsapp Support</a>
+                <a href="legal.html">Terms & Legal</a>
+            </div>
+            <div class="footer-col">
+                <h4>Payout Methods</h4>
+                <p><i class="fa-solid fa-mobile-screen"></i> M-Pesa Mobile Money</p>
+                <p><i class="fa-solid fa-building-columns"></i> I&M Bank Transfer (I&M to I&M)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="sell.js"></script>
+</body>
+</html>
