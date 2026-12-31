@@ -45,9 +45,9 @@
                 </button>
             </div>
 
-            <div class="mobile-menu-toggle" id="mobileMenuToggle">
+            <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Menu" aria-controls="mainNav" aria-expanded="false">
                 <i class="fa-solid fa-bars"></i>
-            </div>
+            </button>
         </div>
     </header>
 
@@ -223,9 +223,9 @@
 
     <div class="modal-backdrop hidden" id="orderSuccessModal">
         <div class="modal-card">
-            <h3><i class="fa-solid fa-circle-check" style="color: var(--success-green);"></i> Sell Order Submitted</h3>
+            <h3><i class="fa-solid fa-circle-check" style="color: var(--success-green);"></i> Almost Done</h3>
             <p style="color: var(--text-muted); font-size: 0.92rem; margin: 10px 0 18px;">
-                Keep your reference number handy while we verify your transfer and release your KES payout.
+                One more step: send these details to the desk on WhatsApp and attach your transfer screenshot there.
             </p>
             <div class="summary-rows" style="margin-bottom: 18px;">
                 <div class="summary-row">
@@ -276,5 +276,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="supabase-config.js"></script>
     <script src="sell.js"></script>
+    <script src="ui.js"></script>
 </body>
 </html>

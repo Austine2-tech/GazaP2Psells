@@ -9,6 +9,9 @@ const adminUserEmail = document.getElementById("adminUserEmail");
 const loginForm = document.getElementById("adminLoginForm");
 const loginError = document.getElementById("adminLoginError");
 
+// Escape database values before putting them into HTML
+const esc = (v) => String(v ?? "").replace(/[&<>"'`\\]/g, (c) => `&#${c.charCodeAt(0)};`);
+
 // 1. Check Session on Load
 async function initAdmin() {
     if (!window.supabaseClient) {
@@ -136,8 +139,8 @@ async function loadRoutes() {
     container.innerHTML = data.map((r) => `
         <div class="route-item">
             <div>
-                <strong>${r.platform} &bull; ${r.network}</strong> (${r.label})<br>
-                <code style="font-size: 0.8rem; color: var(--primary-blue);">${r.address}</code>
+                <strong>${esc(r.platform)} &bull; ${esc(r.network)}</strong> (${esc(r.label)})<br>
+                <code style="font-size: 0.8rem; color: var(--primary-blue);">${esc(r.address)}</code>
             </div>
             <div style="display: flex; gap: 6px;">
                 <button type="button" class="btn-xs" onclick="toggleRoute('${r.id}', ${!r.is_active})">
@@ -213,18 +216,18 @@ async function loadOrders() {
     tbody.innerHTML = data.map((o) => {
         const created = new Date(o.created_at).toLocaleString();
         const payoutTarget = o.payout_method === "MPESA"
-            ? `M-Pesa: <strong>${o.payout_phone}</strong><br>${o.payout_name}`
-            : `I&M Bank: <strong>${o.im_account_number}</strong><br>${o.payout_name}`;
+            ? `M-Pesa: <strong>${esc(o.payout_phone)}</strong><br>${esc(o.payout_name)}`
+            : `I&M Bank: <strong>${esc(o.im_account_number)}</strong><br>${esc(o.payout_name)}`;
 
         return `
             <tr>
                 <td>
-                    <strong>${o.order_ref}</strong><br>
+                    <strong>${esc(o.order_ref)}</strong><br>
                     <span style="color: var(--text-muted); font-size: 0.78rem;">${created}</span>
                 </td>
                 <td>
-                    <strong>${o.amount} ${o.coin}</strong> (~${Number(o.usdt_equivalent).toFixed(2)} USDT)<br>
-                    <span style="color: var(--text-muted); font-size: 0.8rem;">${o.platform} (${o.network})</span>
+                    <strong>${esc(o.amount)} ${esc(o.coin)}</strong> (~${Number(o.usdt_equivalent).toFixed(2)} USDT)<br>
+                    <span style="color: var(--text-muted); font-size: 0.8rem;">${esc(o.platform)} (${esc(o.network)})</span>
                 </td>
                 <td>
                     <strong style="color: var(--success-green);">${Number(o.kes_payout).toLocaleString()} KES</strong><br>
@@ -232,11 +235,11 @@ async function loadOrders() {
                 </td>
                 <td>
                     <div style="font-size: 0.78rem; color: var(--text-muted); max-width: 140px; word-break: break-all;">
-                        ${o.tx_hash ? `TX: ${o.tx_hash}` : "No TXID"}
+                        ${o.tx_hash ? `TX: ${esc(o.tx_hash)}` : "No TXID"}
                     </div>
-                    ${o.screenshot_path ? `<button type="button" class="btn-xs" style="margin-top: 4px;" onclick="viewProof('${o.screenshot_path}', '${o.order_ref}')"><i class="fa-regular fa-image"></i> View Proof</button>` : ""}
+                    ${o.screenshot_path ? `<button type="button" class="btn-xs" style="margin-top: 4px;" data-path="${esc(o.screenshot_path)}" data-ref="${esc(o.order_ref)}" onclick="viewProof(this.dataset.path, this.dataset.ref)"><i class="fa-regular fa-image"></i> View Proof</button>` : ""}
                 </td>
-                <td><span class="status-pill status-${o.status}">${o.status}</span></td>
+                <td><span class="status-pill status-${esc(o.status)}">${esc(o.status)}</span></td>
                 <td>
                     <div class="action-btns">
                         <button type="button" class="btn-xs verify" onclick="updateOrderStatus('${o.id}', 'verified')">Verify</button>
