@@ -15,7 +15,7 @@ const esc = (v) => String(v ?? "").replace(/[&<>"'`\\]/g, (c) => `&#${c.charCode
 // 1. Check Session on Load
 async function initAdmin() {
     if (!window.supabaseClient) {
-        loginError.textContent = "Supabase client not configured. Check supabase-config.js.";
+        loginError.textContent = "Supabase client not configured. Check config.js.";
         return;
     }
 
@@ -31,16 +31,21 @@ function handleAuthState(session) {
     if (session && session.user) {
         loginSection.classList.add("hidden");
         dashboardSection.classList.remove("hidden");
-        adminLogoutBtn.classList.remove("hidden");
         adminUserEmail.textContent = session.user.email;
         loadAllAdminData();
     } else {
         loginSection.classList.remove("hidden");
         dashboardSection.classList.add("hidden");
-        adminLogoutBtn.classList.add("hidden");
         adminUserEmail.textContent = "";
     }
 }
+
+// Sidebar navigation
+document.querySelectorAll("[data-view]").forEach((tab) => tab.addEventListener("click", () => {
+    document.querySelectorAll("[data-view]").forEach((t) => t.classList.toggle("active", t === tab));
+    document.querySelectorAll("[data-panel]").forEach((p) => p.classList.toggle("hidden", p.dataset.panel !== tab.dataset.view));
+    document.getElementById("viewTitle").textContent = tab.textContent;
+}));
 
 // 2. Login & Logout Handlers
 loginForm.addEventListener("submit", async (e) => {
@@ -51,11 +56,11 @@ loginForm.addEventListener("submit", async (e) => {
 
     const btn = document.getElementById("adminLoginBtn");
     btn.disabled = true;
-    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+    btn.textContent = "Signing in...";
 
     const { error } = await window.supabaseClient.auth.signInWithPassword({ email, password });
     btn.disabled = false;
-    btn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Sign In to Desk';
+    btn.textContent = "Sign In";
 
     if (error) {
         loginError.textContent = error.message;
@@ -109,10 +114,10 @@ document.getElementById("settingsForm").addEventListener("submit", async (e) => 
         .eq("id", 1);
 
     if (error) {
-        feedback.style.color = "#f87171";
+        feedback.style.color = "var(--red)";
         feedback.textContent = "Error saving settings: " + error.message;
     } else {
-        feedback.style.color = "var(--success-green)";
+        feedback.style.color = "var(--green)";
         feedback.textContent = "Live rates & status updated!";
         setTimeout(() => { feedback.textContent = ""; }, 3000);
     }
@@ -127,28 +132,24 @@ async function loadRoutes() {
         .order("platform", { ascending: true });
 
     if (error) {
-        container.innerHTML = `<p class="error-hint">${error.message}</p>`;
+        container.innerHTML = `<p class="error">${error.message}</p>`;
         return;
     }
 
     if (!data || data.length === 0) {
-        container.innerHTML = `<p style="color: var(--text-muted); font-size: 0.85rem;">No database routes added yet. Add your real UIDs & wallet addresses above to replace placeholders on Sell page.</p>`;
+        container.innerHTML = `<p class="muted">No database routes added yet. Add your real UIDs & wallet addresses above </p>`;
         return;
     }
 
     container.innerHTML = data.map((r) => `
-        <div class="route-item">
+        <div class="card route">
             <div>
                 <strong>${esc(r.platform)} &bull; ${esc(r.network)}</strong> (${esc(r.label)})<br>
-                <code style="font-size: 0.8rem; color: var(--primary-blue);">${esc(r.address)}</code>
+                <code>${esc(r.address)}</code>
             </div>
-            <div style="display: flex; gap: 6px;">
-                <button type="button" class="btn-xs" onclick="toggleRoute('${r.id}', ${!r.is_active})">
-                    ${r.is_active ? "Active" : "Paused"}
-                </button>
-                <button type="button" class="btn-xs reject" onclick="deleteRoute('${r.id}')">
-                    <i class="fa-solid fa-trash"></i>
-                </button>
+            <div class="actions">
+                <button type="button" class="btn" data-id="${esc(r.id)}" onclick="toggleRoute(this.dataset.id, ${!r.is_active})">${r.is_active ? "Pause" : "Resume"}</button>
+                <button type="button" class="btn danger" data-id="${esc(r.id)}" onclick="deleteRoute(this.dataset.id)">Delete</button>
             </div>
         </div>
     `).join("");
@@ -175,41 +176,59 @@ document.getElementById("addRouteForm").addEventListener("submit", async (e) => 
 });
 
 window.toggleRoute = async (id, nextState) => {
-    await window.supabaseClient.from("exchange_routes").update({ is_active: nextState }).eq("id", id);
+    const { error } = await window.supabaseClient.from("exchange_routes").update({ is_active: nextState }).eq("id", id);
+    if (error) alert("Could not update route: " + error.message);
     loadRoutes();
 };
 
 window.deleteRoute = async (id) => {
     if (!confirm("Delete this route?")) return;
-    await window.supabaseClient.from("exchange_routes").delete().eq("id", id);
+    const { error } = await window.supabaseClient.from("exchange_routes").delete().eq("id", id);
+    if (error) alert("Could not delete route: " + error.message);
     loadRoutes();
 };
 
 // 5. Sell Orders Verification & Payout Queue
-document.getElementById("orderStatusFilter").addEventListener("change", loadOrders);
+let allOrders = [];
+document.getElementById("orderStatusFilter").addEventListener("change", renderOrders);
+document.getElementById("orderSearch").addEventListener("input", renderOrders);
 
 async function loadOrders() {
-    const tbody = document.getElementById("ordersTableBody");
-    const filter = document.getElementById("orderStatusFilter").value;
-
-    let query = window.supabaseClient
+    const { data, error } = await window.supabaseClient
         .from("sell_orders")
         .select("*")
         .order("created_at", { ascending: false });
 
-    if (filter !== "ALL") {
-        query = query.eq("status", filter);
-    }
+    document.getElementById("loadError").textContent = error ? "Could not load orders: " + error.message : "";
+    if (error) return;
 
-    const { data, error } = await query;
+    allOrders = data || [];
+    renderStats();
+    renderOrders();
+}
 
-    if (error) {
-        tbody.innerHTML = `<tr><td colspan="6" class="error-hint">${error.message}</td></tr>`;
-        return;
-    }
+function renderStats() {
+    const withStatus = (...s) => allOrders.filter((o) => s.includes(o.status));
+    const kes = (list) => list.reduce((sum, o) => sum + Number(o.kes_payout || 0), 0).toLocaleString();
+    document.getElementById("statPending").textContent = withStatus("pending").length;
+    document.getElementById("statOwed").textContent = kes(withStatus("pending", "verified"));
+    document.getElementById("statPaid").textContent = withStatus("paid").length;
+    document.getElementById("statPaidKes").textContent = kes(withStatus("paid"));
+}
 
-    if (!data || data.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" style="color: var(--text-muted);">No orders found for this filter.</td></tr>`;
+function renderOrders() {
+    const tbody = document.getElementById("ordersTableBody");
+    const filter = document.getElementById("orderStatusFilter").value;
+    const term = document.getElementById("orderSearch").value.trim().toLowerCase();
+
+    const data = allOrders.filter((o) =>
+        (filter === "ALL" || o.status === filter) &&
+        (!term || [o.order_ref, o.payout_name, o.payout_phone, o.im_account_number, o.tx_hash]
+            .some((v) => String(v ?? "").toLowerCase().includes(term)))
+    );
+
+    if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">No orders match.</td></tr>`;
         return;
     }
 
@@ -221,30 +240,30 @@ async function loadOrders() {
 
         return `
             <tr>
-                <td>
+                <td data-label="Order">
                     <strong>${esc(o.order_ref)}</strong><br>
-                    <span style="color: var(--text-muted); font-size: 0.78rem;">${created}</span>
+                    <span class="muted">${created}</span>
                 </td>
-                <td>
+                <td data-label="Crypto">
                     <strong>${esc(o.amount)} ${esc(o.coin)}</strong> (~${Number(o.usdt_equivalent).toFixed(2)} USDT)<br>
-                    <span style="color: var(--text-muted); font-size: 0.8rem;">${esc(o.platform)} (${esc(o.network)})</span>
+                    <span class="muted">${esc(o.platform)} (${esc(o.network)})</span>
                 </td>
-                <td>
-                    <strong style="color: var(--success-green);">${Number(o.kes_payout).toLocaleString()} KES</strong><br>
-                    <span style="font-size: 0.8rem;">${payoutTarget}</span>
+                <td data-label="Payout">
+                    <strong class="money">${Number(o.kes_payout).toLocaleString()} KES</strong><br>
+                    <span>${payoutTarget}</span>
                 </td>
-                <td>
-                    <div style="font-size: 0.78rem; color: var(--text-muted); max-width: 140px; word-break: break-all;">
+                <td data-label="Proof">
+                    <div class="muted tx">
                         ${o.tx_hash ? `TX: ${esc(o.tx_hash)}` : "No TXID"}
                     </div>
-                    ${o.screenshot_path ? `<button type="button" class="btn-xs" style="margin-top: 4px;" data-path="${esc(o.screenshot_path)}" data-ref="${esc(o.order_ref)}" onclick="viewProof(this.dataset.path, this.dataset.ref)"><i class="fa-regular fa-image"></i> View Proof</button>` : ""}
+                    ${o.screenshot_path ? `<button type="button" class="btn" data-path="${esc(o.screenshot_path)}" data-ref="${esc(o.order_ref)}" onclick="viewProof(this.dataset.path, this.dataset.ref)">View Proof</button>` : ""}
                 </td>
-                <td><span class="status-pill status-${esc(o.status)}">${esc(o.status)}</span></td>
-                <td>
-                    <div class="action-btns">
-                        <button type="button" class="btn-xs verify" onclick="updateOrderStatus('${o.id}', 'verified')">Verify</button>
-                        <button type="button" class="btn-xs paid" onclick="updateOrderStatus('${o.id}', 'paid')">Mark Paid</button>
-                        <button type="button" class="btn-xs reject" onclick="updateOrderStatus('${o.id}', 'rejected')">Reject</button>
+                <td data-label="Status"><span class="pill status-${esc(o.status)}">${esc(o.status)}</span></td>
+                <td data-label="Actions">
+                    <div class="actions">
+                        <button type="button" class="btn" onclick="updateOrderStatus('${o.id}', 'verified')">Verify</button>
+                        <button type="button" class="btn good" onclick="updateOrderStatus('${o.id}', 'paid')">Mark Paid</button>
+                        <button type="button" class="btn danger" onclick="updateOrderStatus('${o.id}', 'rejected')">Reject</button>
                     </div>
                 </td>
             </tr>
@@ -253,6 +272,9 @@ async function loadOrders() {
 }
 
 window.updateOrderStatus = async (orderId, newStatus) => {
+    const ref = allOrders.find((o) => String(o.id) === String(orderId))?.order_ref;
+    if (["paid", "rejected"].includes(newStatus) && !confirm(`Mark order ${ref} as ${newStatus}?`)) return;
+
     const { error } = await window.supabaseClient
         .from("sell_orders")
         .update({ status: newStatus })
@@ -278,7 +300,7 @@ window.viewProof = async (storagePath, orderRef) => {
 
     document.getElementById("proofModalTitle").textContent = `Proof for ${orderRef}`;
     document.getElementById("proofModalImg").src = data.signedUrl;
-    document.getElementById("proofModal").classList.remove("hidden");
+    document.getElementById("proofModal").showModal();
 };
 
 initAdmin();

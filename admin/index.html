@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin Dashboard | GazaP2Psells</title>
+    <!-- relative file paths below need the trailing slash on /admin/ -->
+    <script>if (!/(\/|\.html)$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<main class="login" id="adminLoginSection">
+    <form class="card" id="adminLoginForm">
+        <h1>GazaP2P <span>Admin</span></h1>
+        <label>Email<input type="email" id="adminEmail" autocomplete="username" required></label>
+        <label>Password<input type="password" id="adminPassword" autocomplete="current-password" required></label>
+        <p class="error" id="adminLoginError" role="alert"></p>
+        <button class="btn primary" id="adminLoginBtn">Sign In</button>
+    </form>
+</main>
+
+<div class="app hidden" id="adminDashboardSection">
+    <aside class="sidebar">
+        <div class="brand">GazaP2P <span>Admin</span></div>
+        <nav>
+            <button type="button" data-view="overview" class="active">Overview</button>
+            <button type="button" data-view="orders">Orders</button>
+            <button type="button" data-view="rates">Rates</button>
+            <button type="button" data-view="wallets">Wallets</button>
+        </nav>
+        <div class="account">
+            <span id="adminUserEmail"></span>
+            <button type="button" class="btn" id="adminLogoutBtn">Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header class="topbar">
+            <h1 id="viewTitle">Overview</h1>
+            <button type="button" class="btn" id="refreshAllBtn">Refresh</button>
+        </header>
+        <p class="error" id="loadError" role="alert"></p>
+
+        <section data-panel="overview">
+            <div class="stats">
+                <div class="card stat"><span>Pending orders</span><strong id="statPending">–</strong></div>
+                <div class="card stat"><span>KES waiting to be paid</span><strong id="statOwed">–</strong></div>
+                <div class="card stat"><span>Paid orders</span><strong id="statPaid">–</strong></div>
+                <div class="card stat"><span>KES paid out</span><strong id="statPaidKes">–</strong></div>
+            </div>
+        </section>
+
+        <section data-panel="orders" class="hidden">
+            <div class="toolbar">
+                <input type="search" id="orderSearch" placeholder="Search reference, name, phone or TXID" aria-label="Search orders">
+                <select id="orderStatusFilter" aria-label="Filter by status">
+                    <option value="ALL">All statuses</option>
+                    <option value="pending" selected>Pending</option>
+                    <option value="verified">Verified</option>
+                    <option value="paid">Paid</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+            <div class="card table-wrap">
+                <table>
+                    <thead><tr><th>Order</th><th>Crypto &amp; route</th><th>Payout</th><th>Proof</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="ordersTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section data-panel="rates" class="hidden">
+            <p class="notice">Saved values are stored in the database, but the public website does not read them yet.</p>
+            <form class="card" id="settingsForm">
+                <div class="row">
+                    <label>Sell rate (KES per USDT)<input type="number" id="setSellRate" step="0.1" min="0" required></label>
+                    <label>Buy rate (KES per USDT)<input type="number" id="setBuyRate" step="0.1" min="0" required></label>
+                    <label>Minimum sell (USDT)<input type="number" id="setMinUsdt" step="0.1" min="0" required></label>
+                    <label>Status<select id="setIsOnline"><option value="true">Online</option><option value="false">Away / busy</option></select></label>
+                </div>
+                <label>Status text<input type="text" id="setStatusText" required></label>
+                <p id="settingsFeedback" role="status"></p>
+                <button class="btn primary">Save</button>
+            </form>
+        </section>
+
+        <section data-panel="wallets" class="hidden">
+            <p class="notice">The public Sell page still uses the addresses written in its code, not this list.</p>
+            <form class="card" id="addRouteForm">
+                <div class="row">
+                    <label>Platform<select id="routePlatform"><option>BINANCE</option><option>BYBIT</option><option>MEXC</option><option>OKX</option><option>BITGET</option><option>ONCHAIN</option></select></label>
+                    <label>Network / type<input type="text" id="routeNetwork" placeholder="UID, TRC20, BEP20" required></label>
+                    <label>Label<input type="text" id="routeLabel" required></label>
+                    <label>UID or address<input type="text" id="routeAddress" required></label>
+                </div>
+                <label>Customer note<input type="text" id="routeNote"></label>
+                <button class="btn primary">Add route</button>
+            </form>
+            <div id="routesListContainer"></div>
+        </section>
+    </main>
+</div>
+
+<dialog id="proofModal">
+    <div class="topbar"><h2 id="proofModalTitle">Proof</h2><button type="button" class="btn" onclick="document.getElementById('proofModal').close()">Close</button></div>
+    <img id="proofModalImg" src="" alt="Order proof screenshot">
+</dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
